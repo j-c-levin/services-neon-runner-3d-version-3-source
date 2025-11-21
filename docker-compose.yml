@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: neon-runner-dev
+    ports:
+      - "3000:3000"  # Vite dev server
+      - "3001:3001"  # Express API server
+    volumes:
+      # Mount source code for hot reload
+      - .:/app
+      - /app/node_modules
+      - /app/server/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - API_KEY=${API_KEY:-${GEMINI_API_KEY:-}}
+    command: /app/docker-start.sh
+    stdin_open: true
+    tty: true
+

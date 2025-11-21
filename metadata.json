@@ -1,0 +1,7 @@
+{
+  "name": "Neon Runner 3D",
+  "description": "An endless runner controlled by your physical movement via webcam. Dodge obstacles in a synthwave world.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
